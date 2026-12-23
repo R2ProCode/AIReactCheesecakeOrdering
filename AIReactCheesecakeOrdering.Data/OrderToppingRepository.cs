@@ -7,7 +7,7 @@ public interface IOrderToppingRespository
     Task<List<OrderTopping>> CreateSelectionsAsync(int[] ids);
 }
 
-public class OrderToppingRespository(AIReactCheesecakeOrderingDataContext db) : IOrderToppingRespository
+public class OrderToppingRepository(AIReactCheesecakeOrderingDataContext db) : IOrderToppingRespository
 {
     public async Task<List<OrderTopping>> CreateSelectionsAsync(int[] toppingIds)
     {

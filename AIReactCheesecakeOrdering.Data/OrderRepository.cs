@@ -10,7 +10,7 @@ public interface IOrderRespository
     Task<OrderDto> CreateAsync(NewOrder request);
 }
 
-public class OrderRespository(AIReactCheesecakeOrderingDataContext db, IOrderToppingRespository orderToppings) : IOrderRespository
+public class OrderRepository(AIReactCheesecakeOrderingDataContext db, IOrderToppingRespository orderToppings) : IOrderRespository
 {
     private static readonly Expression<Func<Order, OrderDto>> Projection = o => new OrderDto(
         o.Id, o.CustomerName, o.Email, o.BaseFlavorId, o.BaseFlavor.Name, o.BaseFlavor.ImageUrl, o.BasePrice,

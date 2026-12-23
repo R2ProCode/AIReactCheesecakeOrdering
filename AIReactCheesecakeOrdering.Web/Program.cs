@@ -11,10 +11,10 @@ public class Program
         builder.Services.AddControllers();
         builder.Services.AddDbContext<AIReactCheesecakeOrderingDataContext>(options =>
             options.UseSqlServer(builder.Configuration.GetConnectionString("ConStr") ?? throw new InvalidOperationException("Missing ConStr connection string.")));
-        builder.Services.AddScoped<IBaseFlavorRespository, BaseFlavorRespository>();
-        builder.Services.AddScoped<IToppingRespository, ToppingRespository>();
-        builder.Services.AddScoped<IOrderToppingRespository, OrderToppingRespository>();
-        builder.Services.AddScoped<IOrderRespository, OrderRespository>();
+        builder.Services.AddScoped<IBaseFlavorRespository, BaseFlavorRepository>();
+        builder.Services.AddScoped<IToppingRespository, ToppingRepository>();
+        builder.Services.AddScoped<IOrderToppingRespository, OrderToppingRepository>();
+        builder.Services.AddScoped<IOrderRespository, OrderRepository>();
         var app = builder.Build();
 
         using (var scope = app.Services.CreateScope())
